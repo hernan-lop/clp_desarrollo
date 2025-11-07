@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="titulacion_list_view_inherited" model="ir.ui.view">
+            <field name="name">titulacion.list.view.inherited</field>
+            <field name="model">titulacion</field>
+            <field name="inherit_id" ref="comercial.titulacion_list_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="costo"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="titulacion_form_view_inherit" model="ir.ui.view">
+            <field name="name">titulacion.form.view.inherit</field>
+            <field name="model">titulacion</field>
+            <field name="inherit_id" ref="comercial.titulacion_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_call_wizard" type="object" class="btn-primary" string="Llamar Wizard"/>
+                </xpath>
+                <xpath expr="//field[@name='days_left']" position="after">
+                    <field name="currency_id" invisible="1"/>
+                    <field name="costo"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

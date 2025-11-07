@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <record id="titulacion_list_view" model="ir.ui.view">
+            <field name="name">titulacion.list.view</field>
+            <field name="model">titulacion</field>
+            <field name="arch" type="xml">
+                <list>
+                     <header>
+                        <button name="action_button_confirm" type="object" class="btn-primary" string="Confirmar"/>
+                     </header>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="nombre_cliente"/>
+                    <field name="nombre_escribana"/>
+                    <field name="fecha"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="titulacion_form_view" model="ir.ui.view">
+            <field name="name">titulacion.form.view</field>
+            <field name="model">titulacion</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="state" widget="statusbar"  nolabel="1" readonly="1" />
+                        <button name="action_button_confirm" type="object" class="btn-primary" string="Confirmar" invisible="state != 'draft'"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="nombre_cliente"/>
+                            <field name="nombre_escribana"/>
+                            <field name="fecha"/>
+                            <!-- Campos prueba computados -->
+                            <field name="fecha_expiration"/>
+                            <field name="days_left"/>
+                        </group>
+                        <notebook>
+                            <page string="Many2one">
+                                <group>
+                                    <field name="sale_order_id"/>
+                                </group>
+                            </page>
+                            <page string="One2Many">
+                                <group>
+                                    <field name="sale_order_ids"/>
+                                </group>
+                            </page>
+                            <page string="Many2many">
+                                <group>
+                                    <field name="sale_order_many_ids"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="titulacion_action" model="ir.actions.act_window">
+            <field name="name">Accicion de titulacion</field>
+            <field name="res_model">titulacion</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <menuitem id="menu_root_comercial" name="Comercial" parent="sale.sale_menu_root" sequence="49"/>
+        <menuitem id="menu_comercial_titulacion" name="Titulacion" parent="menu_root_comercial" action="titulacion_action" sequence="1"/>
+
+    </data>
+</odoo>

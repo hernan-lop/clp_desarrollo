@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+    <record id="sale_order_wizard_comercial_form_view" model="ir.ui.view">
+        <field name="name">sale.order.wizard.comercial.form.view</field>
+        <field name="model">sale.order.wizard.comercial</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="state"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="button_action_confirm" type="object" class="btn-primary" string="Confirmar"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    </data>
+</odoo>
