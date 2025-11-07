@@ -19,7 +19,7 @@
             <field name="inherit_id" ref="comercial.titulacion_form_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//header" position="inside">
-                    <button name="action_call_wizard" type="object" class="btn-primary" string="Llamar Wizard"/>
+                    <button name="action_call_wizard" type="object" class="btn-primary" string="Llamar Wizard" groups="comercial_extension.sale_order_wizard_comercial"/>
                 </xpath>
                 <xpath expr="//field[@name='days_left']" position="after">
                     <field name="currency_id" invisible="1"/>
@@ -27,6 +27,8 @@
                 </xpath>
             </field>
         </record>
+
+        <menuitem id="comercial.menu_root_comercial" name="Comercial" parent="sale.sale_menu_root" sequence="49" groups="comercial_extension.sale_order_wizard_comercial"/>
 
     </data>
 </odoo>

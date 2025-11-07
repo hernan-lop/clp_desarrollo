@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <template id="reporte_titulacion">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div>
+                            <span t-esc="o.name"/>
+                            <span t-esc="o.nombre_escribana"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <record id="action_report_titulacion" model="ir.actions.report">
+            <field name="name">Reporte de Titulación</field>
+            <field name="model">titulacion</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">comercial_extension.reporte_titulacion</field>
+            <field name="report_file">comercial_extension.reporte_titulacion</field>
+            <field name="binding_model_id" ref="model_titulacion"/>
+            <field name="binding_type">report</field>
+        </record>
+
+    </data>
+</odoo>

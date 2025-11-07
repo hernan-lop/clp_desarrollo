@@ -13,12 +13,15 @@
         'security/ir.model.access.csv',
 
         # data
-        # 'data/data.xml',
+        'data/data.xml',
 
         # views
         'views/titulacion.xml',
 
         # wizard
-        'wizards/sale_order_wizard_comercial.xml'
+        'wizards/sale_order_wizard_comercial.xml',
+
+        # reports
+        'reports/report_titulacion.xml',
     ],
 }
